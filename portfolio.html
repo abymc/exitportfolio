@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIT — PORTFOLIO</title>
+  <meta name="description" content="Portfolio de EXIT — Motion Graphics, 3D, Diseño Web y Fotomontaje.">
+  <link rel="icon" type="image/png" href="img/logo_reduccion.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="exit-body page-portfolio">
+
+  <!-- ========================================================
+       TOP NAVBAR
+       Navbar: [LOGO] HOME PORTFOLIO CONTACTO
+       Clean bar: Logo always on the left, pages on the right.
+       NO DIBUJAR button in navbar.
+       ======================================================== -->
+  <header class="exit-navbar" id="exit-navbar" role="banner">
+    <div class="exit-navbar-container">
+      <a href="index.html" class="exit-navbar-logo" id="nav-logo" aria-label="Ir al inicio de EXIT">
+        <img id="nav-logo-img" src="img/logo_reduccion.png" alt="EXIT Logo" width="46" height="58">
+      </a>
+      
+      <nav class="exit-navbar-links" id="exit-nav-menu" role="navigation" aria-label="Navegación principal">
+        <a href="index.html" class="exit-nav-link" id="nav-link-home">HOME</a>
+        <a href="portfolio.html" class="exit-nav-link active" id="nav-link-portfolio">PORTFOLIO</a>
+        <a href="contacto.html" class="exit-nav-link" id="nav-link-contacto">CONTACTO</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       FULLSCREEN DRAWING CANVAS & TOOL MODAL (DIBUJAR)
+       Canvas fullscreen sobre toda la web. Funciona con mouse, touch, trackpad.
+       El dibujo sobrevive a la navegación entre páginas.
+       ======================================================== -->
+  <div class="exit-draw-wrapper" id="exit-draw-wrapper" aria-hidden="true">
+    <canvas id="exit-draw-canvas" class="exit-draw-canvas" aria-label="Lienzo de dibujo interactivo"></canvas>
+
+    <!-- Floating Drawing Tool Panel matching Reference 2 -->
+    <div class="exit-draw-modal" id="exit-draw-modal" role="dialog" aria-labelledby="draw-modal-title" aria-modal="false">
+      <!-- SALIR Button at top -->
+      <div class="draw-modal-top">
+        <button type="button" class="exit-btn-salir" id="btn-salir-dibujar">
+          <span class="btn-text">SALIR</span>
+          <span class="btn-grunge-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Main Box with Blue Offset Shadow -->
+      <div class="draw-modal-box">
+        <h2 class="draw-modal-title" id="draw-modal-title">
+          <span>HACELO A TU MANERA</span>
+          <span class="grunge-underline" aria-hidden="true"></span>
+        </h2>
+
+        <!-- HERRAMIENTA: PINCEL / GOMA -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-herramienta">HERRAMIENTA</span>
+          <div class="draw-tools-row" role="group" aria-labelledby="label-herramienta">
+            <button type="button" class="exit-btn-tool active" id="tool-brush" data-tool="brush" aria-pressed="true">
+              PINCEL
+            </button>
+            <button type="button" class="exit-btn-tool" id="tool-eraser" data-tool="eraser" aria-pressed="false">
+              GOMA
+            </button>
+          </div>
+        </div>
+
+        <!-- COLORES: 6 Swatches -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-colores">COLORES</span>
+          <div class="draw-colors-grid" id="draw-colors-container" role="radiogroup" aria-labelledby="label-colores">
+            <!-- Rendered dynamically from content.js -->
+          </div>
+        </div>
+
+        <!-- GROSOR DE TRAZO: 4 Buttons (dots & spray) -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-grosor">GROSOR DE TRAZO</span>
+          <div class="draw-sizes-row" id="draw-sizes-container" role="radiogroup" aria-labelledby="label-grosor">
+            <!-- Rendered dynamically from content.js -->
+          </div>
+        </div>
+
+        <!-- BORRAR Button at bottom -->
+        <div class="draw-modal-bottom">
+          <button type="button" class="exit-btn-borrar" id="btn-borrar-dibujar">
+            <span class="btn-text">BORRAR</span>
+            <span class="btn-grunge-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING DRAGGABLE DIBUJAR BUTTON
+       Se puede mover libremente por toda la pantalla.
+       Persiste su posición entre páginas.
+       ======================================================== -->
+  <button type="button" class="exit-btn-dibujar-floating" id="exit-btn-dibujar-floating" data-action="open-dibujar" aria-label="Abrir herramienta de dibujo (Arrastrar para mover)">
+    <span class="btn-drag-dots" aria-hidden="true">⠿</span>
+    <span class="btn-text">DIBUJAR</span>
+  </button>
+
+  <!-- ========================================================
+       LEFT SIDEBAR MINIS (5 ICONS DE ARRIBA HACIA ABAJO)
+       ======================================================== -->
+  <aside class="exit-sidebar-minis" id="exit-sidebar-minis" aria-label="Miembros de EXIT">
+    <!-- Rendered dynamically from content.js -->
+  </aside>
+
+  <!-- ========================================================
+       MAIN CONTENT: PORTFOLIO PAGE
+       Plate: Fondo 2.png (Red grunge top + sawtooth + black bottom)
+       ======================================================== -->
+  <main class="exit-main-container">
+
+    <section class="exit-section exit-section-portfolio" id="portfolio">
+      <div class="exit-portfolio-container">
+        <!-- Giant Neon Lime Title -->
+        <h1 class="exit-portfolio-title" id="portfolio-title">PORTFOLIO</h1>
+
+        <!-- Description Box with Neon Lime Offset Border -->
+        <div class="exit-portfolio-desc-box">
+          <p class="exit-portfolio-desc-text" id="portfolio-desc">
+            <!-- Rendered from content.js -->
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons with Pink Borders -->
+        <div class="exit-portfolio-categories" id="portfolio-categories-container" role="tablist" aria-label="Categorías del Portfolio">
+          <!-- Rendered from content.js: MOTION GRAPHICS, 3D, WEB, TRATAMIENTO FOTOGRÁFICO -->
+        </div>
+
+        <!-- Main Projects Container with Massive Hot Pink Offset Border -->
+        <div class="exit-portfolio-projects-container">
+          <div class="exit-projects-grid" id="exit-projects-grid" role="region" aria-live="polite">
+            <!-- Hydrated dynamically from content.js according to active category -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Expansion Lightbox Window Modal -->
+    <div class="exit-project-modal-backdrop" id="exit-project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <div class="exit-project-modal-dialog">
+        <div class="modal-dialog-top">
+          <span class="modal-category-badge" id="modal-project-category">[ CATEGORIA ]</span>
+          <button type="button" class="modal-close-btn" id="modal-project-close" aria-label="Cerrar ventana de proyecto">✕</button>
+        </div>
+        <div class="modal-media-stage" id="modal-project-media"></div>
+        <div class="modal-dialog-body">
+          <h2 class="modal-project-title" id="modal-project-title">TITULO</h2>
+          <p class="modal-project-desc" id="modal-project-desc">Descripcion</p>
+          <div class="modal-project-actions" id="modal-project-actions"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="exit-footer" id="exit-footer">
+    <p class="exit-footer-wordmark">EXIT</p>
+  </footer>
+
+  <!-- Load Content & Scripts -->
+  <script src="js/content.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

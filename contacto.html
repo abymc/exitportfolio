@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIT — CONTACTO</title>
+  <meta name="description" content="Contactate con EXIT — ¿Tenés una idea o una crisis existencial? Siempre encontramos la manera de plasmarla.">
+  <link rel="icon" type="image/png" href="img/logo_reduccion.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="exit-body page-contacto">
+
+  <!-- ========================================================
+       TOP NAVBAR
+       Navbar: [LOGO] HOME PORTFOLIO CONTACTO
+       Clean bar: Logo always on the left, pages on the right.
+       NO DIBUJAR button in navbar.
+       ======================================================== -->
+  <header class="exit-navbar" id="exit-navbar" role="banner">
+    <div class="exit-navbar-container">
+      <a href="index.html" class="exit-navbar-logo" id="nav-logo" aria-label="Ir al inicio de EXIT">
+        <img id="nav-logo-img" src="img/logo_reduccion.png" alt="EXIT Logo" width="46" height="58">
+      </a>
+      
+      <nav class="exit-navbar-links" id="exit-nav-menu" role="navigation" aria-label="Navegación principal">
+        <a href="index.html" class="exit-nav-link" id="nav-link-home">HOME</a>
+        <a href="portfolio.html" class="exit-nav-link" id="nav-link-portfolio">PORTFOLIO</a>
+        <a href="contacto.html" class="exit-nav-link active" id="nav-link-contacto">CONTACTO</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       FULLSCREEN DRAWING CANVAS & TOOL MODAL (DIBUJAR)
+       Canvas fullscreen sobre toda la web. Funciona con mouse, touch, trackpad.
+       El dibujo sobrevive a la navegación entre páginas.
+       ======================================================== -->
+  <div class="exit-draw-wrapper" id="exit-draw-wrapper" aria-hidden="true">
+    <canvas id="exit-draw-canvas" class="exit-draw-canvas" aria-label="Lienzo de dibujo interactivo"></canvas>
+
+    <!-- Floating Drawing Tool Panel matching Reference 2 -->
+    <div class="exit-draw-modal" id="exit-draw-modal" role="dialog" aria-labelledby="draw-modal-title" aria-modal="false">
+      <!-- SALIR Button at top -->
+      <div class="draw-modal-top">
+        <button type="button" class="exit-btn-salir" id="btn-salir-dibujar">
+          <span class="btn-text">SALIR</span>
+          <span class="btn-grunge-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Main Box with Blue Offset Shadow -->
+      <div class="draw-modal-box">
+        <h2 class="draw-modal-title" id="draw-modal-title">
+          <span>HACELO A TU MANERA</span>
+          <span class="grunge-underline" aria-hidden="true"></span>
+        </h2>
+
+        <!-- HERRAMIENTA: PINCEL / GOMA -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-herramienta">HERRAMIENTA</span>
+          <div class="draw-tools-row" role="group" aria-labelledby="label-herramienta">
+            <button type="button" class="exit-btn-tool active" id="tool-brush" data-tool="brush" aria-pressed="true">
+              PINCEL
+            </button>
+            <button type="button" class="exit-btn-tool" id="tool-eraser" data-tool="eraser" aria-pressed="false">
+              GOMA
+            </button>
+          </div>
+        </div>
+
+        <!-- COLORES: 6 Swatches -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-colores">COLORES</span>
+          <div class="draw-colors-grid" id="draw-colors-container" role="radiogroup" aria-labelledby="label-colores">
+            <!-- Rendered dynamically from content.js -->
+          </div>
+        </div>
+
+        <!-- GROSOR DE TRAZO: 4 Buttons (dots & spray) -->
+        <div class="draw-section">
+          <span class="draw-section-label" id="label-grosor">GROSOR DE TRAZO</span>
+          <div class="draw-sizes-row" id="draw-sizes-container" role="radiogroup" aria-labelledby="label-grosor">
+            <!-- Rendered dynamically from content.js -->
+          </div>
+        </div>
+
+        <!-- BORRAR Button at bottom -->
+        <div class="draw-modal-bottom">
+          <button type="button" class="exit-btn-borrar" id="btn-borrar-dibujar">
+            <span class="btn-text">BORRAR</span>
+            <span class="btn-grunge-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING DRAGGABLE DIBUJAR BUTTON
+       Se puede mover libremente por toda la pantalla.
+       Persiste su posición entre páginas.
+       ======================================================== -->
+  <button type="button" class="exit-btn-dibujar-floating" id="exit-btn-dibujar-floating" data-action="open-dibujar" aria-label="Abrir herramienta de dibujo (Arrastrar para mover)">
+    <span class="btn-drag-dots" aria-hidden="true">⠿</span>
+    <span class="btn-text">DIBUJAR</span>
+  </button>
+
+  <!-- ========================================================
+       LEFT SIDEBAR MINIS (5 ICONS DE ARRIBA HACIA ABAJO)
+       ======================================================== -->
+  <aside class="exit-sidebar-minis" id="exit-sidebar-minis" aria-label="Miembros de EXIT">
+    <!-- Rendered dynamically from content.js -->
+  </aside>
+
+  <!-- ========================================================
+       MAIN CONTENT: CONTACTO PAGE
+       Plate: Fondo 3.png (White ripped paper top + blue checkered cloth bottom)
+       ======================================================== -->
+  <main class="exit-main-container">
+
+    <section class="exit-section exit-section-contacto" id="contacto">
+      <div class="exit-contacto-container">
+        <!-- Giant Electric Purple Title -->
+        <h1 class="exit-contacto-title" id="contacto-title">CONTACTO</h1>
+
+        <!-- Banner Box with Purple Offset Border -->
+        <div class="exit-contacto-banner-box">
+          <p class="exit-contacto-banner-text" id="contacto-banner-text">
+            ¿TENÉS UNA IDEA O UNA CRISIS EXISTENCIAL?<br>
+            SIEMPRE ENCONTRAMOS LA MANERA DE PLASMARLA
+          </p>
+        </div>
+
+        <!-- Two Column Layout: Info Card (Left) & Form (Right) -->
+        <div class="exit-contacto-grid">
+          
+          <!-- LEFT CARD: INFO with Lime Offset Shadow -->
+          <div class="exit-contacto-info-card">
+            <!-- Status Pill Badge -->
+            <div class="exit-status-badge">
+              <span id="contacto-status-text">● ESTADO: DISPONIBLES PARA NUEVOS PROYECTOS</span>
+            </div>
+
+            <!-- Big Info Heading -->
+            <h2 class="exit-info-heading" id="contacto-info-heading">
+              CONTACTANOS PARA CREAR ALGO UNICO
+            </h2>
+
+            <!-- Mail Directo -->
+            <div class="exit-info-block">
+              <span class="exit-info-label" id="label-mail-directo">MAIL DIRECTO</span>
+              <a href="mailto:exit.transmedia@gmail.com" class="exit-info-val exit-info-link" id="contacto-mail-val">
+                exit.transmedia@gmail.com
+              </a>
+            </div>
+
+            <!-- Direccion -->
+            <div class="exit-info-block">
+              <span class="exit-info-label" id="label-direccion">DIRECCION</span>
+              <p class="exit-info-val" id="contacto-direccion-val">
+                CABA  Ciudad de Buenos Aires
+              </p>
+            </div>
+
+            <!-- Redes -->
+            <div class="exit-info-block">
+              <span class="exit-info-label" id="label-redes">REDES</span>
+              <div class="exit-socials-row" id="contacto-socials-row">
+                <!-- Rendered from content.js: Instagram, Bhance, YouTube -->
+              </div>
+            </div>
+
+            <!-- Horarios de Atencion -->
+            <div class="exit-info-block">
+              <span class="exit-info-label" id="label-horarios">HORARIOS DE ATENCION</span>
+              <div class="exit-info-val exit-hours-block" id="contacto-hours-val">
+                <p>Lunes a Viernes // 10:00 — 19:00 (GMT-3)</p>
+                <p>+ Noches de render sin dormir.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD: CONTACT FORM with Red Offset Shadow -->
+          <div class="exit-contacto-form-card">
+            <h2 class="exit-form-heading" id="contacto-form-heading">
+              ENVIANOS TU CONSULTA
+            </h2>
+
+            <form class="exit-contact-form" id="exit-contact-form" novalidate>
+              <div class="form-field-group">
+                <label for="form-input-nombre" class="form-label" id="form-label-nombre">NOMBRE</label>
+                <input type="text" id="form-input-nombre" name="nombre" class="form-input" required autocomplete="name">
+              </div>
+
+              <div class="form-field-group">
+                <label for="form-input-correo" class="form-label" id="form-label-correo">CORREO</label>
+                <input type="email" id="form-input-correo" name="correo" class="form-input" required autocomplete="email">
+              </div>
+
+              <div class="form-field-group">
+                <label for="form-input-servicio" class="form-label" id="form-label-servicio">SERVICIO DESEADO</label>
+                <input type="text" id="form-input-servicio" name="servicio" class="form-input">
+              </div>
+
+              <div class="form-field-group">
+                <label for="form-input-mensaje" class="form-label" id="form-label-mensaje">MENSAJE / DETALLES DEL PROYECTO</label>
+                <textarea id="form-input-mensaje" name="mensaje" class="form-textarea" rows="6" required></textarea>
+              </div>
+
+              <!-- Submit Button with Red Offset Shadow & Underline Doodle -->
+              <div class="form-submit-row">
+                <button type="submit" class="exit-btn-enviar" id="btn-submit-form">
+                  <span class="btn-text">ENVIAR</span>
+                  <span class="btn-grunge-line" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="form-feedback-message" id="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="exit-footer" id="exit-footer">
+    <p class="exit-footer-wordmark">EXIT</p>
+  </footer>
+
+  <!-- Load Content & Scripts -->
+  <script src="js/content.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
